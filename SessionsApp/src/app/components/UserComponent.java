@@ -26,5 +26,21 @@ public class UserComponent {
 		return newOrg;
 	}
 
+	public User makeUser(String name, String program, String role) {
+		User newUser = new User();
+		newUser.setName(name);
+		newUser.setProgram(program);
+		newUser.setRole(role);
+		userRepo.save(newUser);
+		return newUser;
+	}
+	
+	public Organizer makeOrganizer(String name, String status) {
+		Organizer newOrg = new Organizer();
+		newOrg.setName(name);
+		newOrg.setStatus(status);
+		orgRepo.save(newOrg);
+		return newOrg;
+	}
 
 }
