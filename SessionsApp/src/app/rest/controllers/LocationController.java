@@ -3,6 +3,7 @@ package app.rest.controllers;
 import java.util.List;
 
 import javax.ws.rs.Consumes;
+import javax.ws.rs.FormParam;
 import javax.ws.rs.GET;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
@@ -33,7 +34,7 @@ public class LocationController {
 	@Path("/makenew")
 	@Produces(MediaType.APPLICATION_JSON)
 	@Consumes(MediaType.APPLICATION_JSON)
-	public Location makeLocation(String building, String roomNo) {
+	public Location makeLocation(@FormParam ("b") String building, @FormParam ("rn") String roomNo) {
 		return manager.makeLocation(building, roomNo);
 	}
 }
