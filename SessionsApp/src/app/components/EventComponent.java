@@ -17,7 +17,7 @@ public class EventComponent {
 	
 	public Events makeEvent(Location location, Organizer organizer, String org, String department,
 			Integer maxStudents, Integer currentStudents, String sessionTitle,
-			String description, LocalDateTime time, String course) {
+			String description, String time, String course) {
 		Events event = new Events();
 		event.setLocation(location);
 		event.setOrganizer(organizer);
@@ -27,7 +27,7 @@ public class EventComponent {
 		event.setCurrentStudents(currentStudents);
 		event.setSessionTitle(sessionTitle);
 		event.setDescription(description);
-		event.setTime(time);
+		event.setTime(LocalDateTime.parse(time));
 		event.setCourse(course);
 		repo.save(event);
 		return event;
