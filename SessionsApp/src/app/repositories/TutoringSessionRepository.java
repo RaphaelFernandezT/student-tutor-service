@@ -10,5 +10,7 @@ import app.entity.TutoringSession;
 public interface TutoringSessionRepository extends JpaRepository <TutoringSession, Long >{
 	
 	public List<TutoringSession> findByCourse(String course);
+	
+	public TutoringSession findByPk(Long pk);
 
 }

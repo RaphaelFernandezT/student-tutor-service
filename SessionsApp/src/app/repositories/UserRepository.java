@@ -10,6 +10,7 @@ import app.entity.User;
 public interface UserRepository extends JpaRepository <User, Long>{
 	
 	public User findByName(String name);
-	//eventually this should be based on booking
+	
+	public User findByPk(Long pk);
 
 }
