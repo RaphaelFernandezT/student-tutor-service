@@ -40,7 +40,7 @@ public class EventController {
 	@Consumes(MediaType.APPLICATION_JSON)
 	public Events makeSession(@FormParam ("lo") Location location, @FormParam ("o") Organizer organizer, @FormParam ("org") String org, 
 			@FormParam ("dpt") String department, @FormParam ("maxs") Integer maxStudents, @FormParam ("curs") Integer currentStudents, 
-			@FormParam ("st") String sessionTitle, @FormParam ("d") String description, ("time") String time, 
+			@FormParam ("st") String sessionTitle, @FormParam ("d") String description,@FormParam ("time") String time, 
 			@FormParam ("c") String course) {
 		return manager.makeEvent(location, organizer, org, department, 
 				maxStudents, currentStudents, sessionTitle, description, time, course);

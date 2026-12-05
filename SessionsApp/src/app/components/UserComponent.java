@@ -41,11 +41,12 @@ public class UserComponent {
 		return newOrg;
 	}
 
-	public User makeUser(String name, String program, String role) {
+	public User makeUser(String name, String program, String role, String cellNum) {
 		User newUser = new User();
 		newUser.setName(name);
 		newUser.setProgram(program);
 		newUser.setRole(role);
+		newUser.setCellNumber(cellNum);
 		userRepo.save(newUser);
 		return newUser;
 	}
