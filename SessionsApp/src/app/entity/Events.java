@@ -20,14 +20,14 @@ public class Events {
 	@Column
 	private Long pk;
 	
+	@NotNull(message = "You need to have a location!")
 	@ManyToOne(fetch = FetchType.EAGER)
 	private Location location;
 	
-	@NotNull
+	@NotNull(message = "You need to have an organizer!")
 	@ManyToOne(fetch = FetchType.EAGER)
 	private Organizer organizer;
 	
-	@NotNull
 	@Column
 	private String org;
 	
@@ -120,6 +120,12 @@ public class Events {
 	}
 	public void setCurrentStudents(Integer currentStudents) {
 		this.currentStudents = currentStudents;
+	}
+	public String getSessionTitle() {
+		return sessionTitle;
+	}
+	public void setSessionTitle(String sessionTitle) {
+		this.sessionTitle = sessionTitle;
 	}
 	public String getDescription() {
 		return description;
