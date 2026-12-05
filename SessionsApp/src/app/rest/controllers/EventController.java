@@ -1,5 +1,7 @@
 package app.rest.controllers;
 
+import java.util.List;
+
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
@@ -22,7 +24,7 @@ public class EventController {
 	@GET
 	@Path("/sessiontitle")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Events getSessionTitle(@QueryParam("sessionTitle") String title) {
+	public List<Events> getSessionTitle(@QueryParam("sessionTitle") String title) {
 		return manager.getEvent(title);
 	}
 
