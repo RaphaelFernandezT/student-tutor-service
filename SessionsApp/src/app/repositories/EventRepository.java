@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import app.entity.Events;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -22,4 +24,7 @@ public interface EventRepository extends JpaRepository <Events, Long> {
     List<Events> findAllWhereCurrentStudentsNotEqualToMaxStudents();
 	
 	List<Events> findByOrgIsNotNull();
+	
+	@Query("select e FROM Events e WHERE e.time BETWEEN :start AND :end")
+	List<Events> getEventsToRemind(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 }

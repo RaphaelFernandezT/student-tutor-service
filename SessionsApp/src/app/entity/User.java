@@ -29,18 +29,23 @@ public class User {
 	@Column
 	private String role;
 	
+	@NotNull
+	@Column
+	private String cellNumber;
+	
 	
 	
 	public User() {
 		
 	}
 	
-	public User(Long pk, String name, String program, String role) {
+	public User(Long pk, String name, String program, String role, String cellNumber) {
 		super();
 		this.pk = pk;
 		this.name = name;
 		this.program = program;
 		this.role = role;
+		this.cellNumber = cellNumber;
 	}
 	
 	
@@ -67,6 +72,12 @@ public class User {
 	}
 	public void setRole(String role) {
 		this.role = role;
+	}
+	public String getCellNumber() {
+		return cellNumber;
+	}
+	public void setCellNumber(String cellNumber) {
+		this.cellNumber = cellNumber;
 	}
 	
 	
