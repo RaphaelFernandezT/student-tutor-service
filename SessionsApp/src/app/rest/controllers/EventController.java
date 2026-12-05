@@ -47,7 +47,7 @@ public class EventController {
 	}
 	
 	@GET
-	@Path("/random")
+	@Path("/randomevent")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Events getRandomEvent(@QueryParam("course") String course) {
 		return manager.getRandomEventForCourse(course);
@@ -55,7 +55,7 @@ public class EventController {
 	}
 	
 	@GET
-	@Path("/random")
+	@Path("/randomorg")
 	@Produces(MediaType.APPLICATION_JSON)
 	public List<Events> orgEvent() {
 		return manager.orgEvent();

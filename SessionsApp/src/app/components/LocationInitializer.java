@@ -17,11 +17,16 @@ public class LocationInitializer {
 	@PostConstruct
 	public void init() {
 		if (locRepo.count() == 0) {
-			locRepo.save(new Location(null, "SEC A", "210"));
-			locRepo.save(new Location(null, "SEC B", "305"));
-			locRepo.save(new Location(null, "CTC", "102"));
-			locRepo.save(new Location(null, "Faura Hall", "201"));
-			locRepo.save(new Location(null, "Rizal Library", "SR-3"));
+			locRepo.save(new Location(null, "Kostka Hall", "301"));
+			locRepo.save(new Location(null, "Kostka Hall", "302"));
+			locRepo.save(new Location(null, "Gonzaga Hall", "312"));
+			locRepo.save(new Location(null, "CTC", "106"));
+			locRepo.save(new Location(null, "CTC", "107"));
+			locRepo.save(new Location(null, "SOM", "202"));
+			locRepo.save(new Location(null, "SOM", "203"));
+			locRepo.save(new Location(null, "SOM", "204"));
+			locRepo.save(new Location(null, "Sec A", "210"));
+			locRepo.save(new Location(null, "Sec A", "211"));
 		}
 	}
 }

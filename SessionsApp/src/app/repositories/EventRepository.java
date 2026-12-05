@@ -20,7 +20,7 @@ public interface EventRepository extends JpaRepository <Events, Long> {
 	Events findRandomByCourse(@Param("course") String course);
 	//query that uses mysql rand to get random events
 	
-	@Query("SELECT i FROM Item i WHERE i.currentStudents != i.maxStudents")
+	@Query("SELECT i FROM Events i WHERE i.currentStudents != i.maxStudents")
     List<Events> findAllWhereCurrentStudentsNotEqualToMaxStudents();
 	
 	List<Events> findByOrgIsNotNull();
