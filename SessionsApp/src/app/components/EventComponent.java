@@ -1,10 +1,13 @@
 package app.components;
-import java.util.List;
+import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import app.entity.Events;
+import app.entity.Organizer;
+import app.entity.Location;
 import app.repositories.EventRepository;
+import java.util.List;
 
 @Component
 public class EventComponent {
@@ -12,8 +15,40 @@ public class EventComponent {
 	@Autowired
 	private EventRepository repo;
 	
-	public List<Events> getEvent(String name) {
-		List<Events> gotEvents = repo.findBySessionTitle(name);
-		return gotEvents;
+	public Events makeEvent(Location location, Organizer organizer, String org, String department,
+			Integer maxStudents, Integer currentStudents, String sessionTitle,
+			String description, LocalDateTime time, String course) {
+		Events event = new Events();
+		event.setLocation(location);
+		event.setOrganizer(organizer);
+		event.setOrg(org);
+		event.setDepartment(department);
+		event.setMaxStudents(maxStudents);
+		event.setCurrentStudents(currentStudents);
+		event.setSessionTitle(sessionTitle);
+		event.setDescription(description);
+		event.setTime(time);
+		event.setCourse(course);
+		repo.save(event);
+		return event;
+		}
+	
+	public Events randomEvent(String course) {
+		Events gotEvent = repo.findBySessionTitle(course);
+		return gotEvent;
 	}
+	
+	public Events getRandomEventForCourse(String course) {
+        return repo.findRandomByCourse(course.trim());
+    }
+	
+	public List<Events> orgEvent() {
+        return repo.findByOrgIsNotNull();
+    }
+	
+	public List<Events> getVacantEvents() {
+        return repo.findAllWhereCurrentStudentsNotEqualToMaxStudents();
+    }
+	
 }
+
