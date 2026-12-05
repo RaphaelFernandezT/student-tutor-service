@@ -1,7 +1,10 @@
 package app.rest.controllers;
 
 
+import javax.ws.rs.Consumes;
+import javax.ws.rs.FormParam;
 import javax.ws.rs.GET;
+import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.QueryParam;
@@ -34,4 +37,21 @@ public class UserController {
 	public Organizer geOrganizer(@QueryParam("name") String name) {
 		return manager.getOrganizer(name);
 	}
+
+	@POST
+	@Path("/makeuser")
+	@Consumes(MediaType.APPLICATION_JSON)
+	@Produces(MediaType.APPLICATION_JSON)
+	public User makeUser(@FormParam ("name") String name, @FormParam ("program") String program, @FormParam ("role") String role) {
+		return manager.makeUser(name, program, role);
+	}
+
+	@POST
+	@Path("/makeorganizer")
+	@Consumes(MediaType.APPLICATION_JSON)
+	@Produces(MediaType.APPLICATION_JSON)
+	public Organizer makeOrganizer(@FormParam ("name") String name, @FormParam ("status") String status) {
+		return manager.makeOrganizer(name, status);
+	}
+	
 }

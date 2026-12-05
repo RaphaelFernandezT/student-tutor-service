@@ -41,6 +41,36 @@ public class UserComponent {
 		return newOrg;
 	}
 
+	public User makeUser(String name, String program, String role) {
+		User newUser = new User();
+		newUser.setName(name);
+		newUser.setProgram(program);
+		newUser.setRole(role);
+		userRepo.save(newUser);
+		return newUser;
+	}
 	
-	
+	public Organizer makeOrganizer(String name, String status) {
+		Organizer newOrg = new Organizer();
+		newOrg.setName(name);
+		newOrg.setStatus(status);
+		orgRepo.save(newOrg);
+		return newOrg;
+	}
+
+	@Scheduled(fixedRate = 3600000)
+	public void scheduledEvent() {
+		LocalDateTime start = LocalDateTime.now().plusHours(23);
+		LocalDateTime end   = LocalDateTime.now().plusHours(24);
+		List<Events> events = eventRepo.getEventsToRemind(start, end);
+		for (Events e : events) {
+			List<Booking> bookings = bookingRepo.findByEventsPk(e.getPk());
+			for (Booking b : bookings) {
+				User u = b.getUser();
+				twilio.sendMessage(u.getCellNumber(), "Reminder: " + e.getSessionTitle() + " is on " + e.getTime());
+			}
+		}
+	}
+
+
 }
