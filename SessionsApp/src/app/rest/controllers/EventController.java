@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import app.components.EventComponent;
 import app.entity.Events;
+import app.entity.EventsDto;
 import app.entity.Location;
 import app.entity.Organizer;
 
@@ -38,12 +39,8 @@ public class EventController {
 	@Path("/newsession")
 	@Produces(MediaType.APPLICATION_JSON)
 	@Consumes(MediaType.APPLICATION_JSON)
-	public Events makeSession(@FormParam ("lo") Long locationPk, @FormParam ("o") Long organizerPk, @FormParam ("org") String org, 
-			@FormParam ("dpt") String department, @FormParam ("maxs") Integer maxStudents, @FormParam ("curs") Integer currentStudents, 
-			@FormParam ("st") String sessionTitle, @FormParam ("d") String description,@FormParam ("time") String time, 
-			@FormParam ("c") String course) {
-		return manager.makeEvent(locationPk, organizerPk, org, department, 
-				maxStudents, currentStudents, sessionTitle, description, time, course);
+	public Events makeSession(EventsDto dto) {
+		return manager.makeEvent(dto);
 	}
 	
 	@GET
