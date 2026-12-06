@@ -17,9 +17,9 @@ public class EventComponent {
 
 	@Autowired
 	private EventRepository repo;
-	
+	@Autowired
 	private LocationRepository locRepo;
-	
+	@Autowired
 	private OrganizerRepository orgRepo;
 	
 	public Events makeEvent(EventsDto dto) {

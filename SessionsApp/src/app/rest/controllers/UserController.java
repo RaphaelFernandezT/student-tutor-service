@@ -42,8 +42,8 @@ public class UserController {
 	@Path("/makeuser")
 	@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
 	@Produces(MediaType.APPLICATION_JSON)
-	public User makeUser(@FormParam ("name") String name, @FormParam ("program") String program, @FormParam ("role") String role, 
-			@FormParam ("cellNum")String cellNum) {
+	public User makeUser(@FormParam("name") String name, @FormParam("program") String program,
+            @FormParam("role") String role, @FormParam("cellNumber") String cellNum) {
 		return manager.makeUser(name, program, role, cellNum);
 	}
 

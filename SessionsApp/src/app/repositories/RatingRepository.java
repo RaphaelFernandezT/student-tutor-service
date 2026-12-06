@@ -9,7 +9,7 @@ import app.entity.Rating;
 @Repository
 public interface RatingRepository extends JpaRepository <Rating, Long> {
 
-	public List<Rating> findByTutor(Long pk);
+	public List<Rating> findByTutorPk(Long pk);
 
 	public List<Rating> findBySession(Long pk);
 

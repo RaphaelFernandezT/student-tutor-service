@@ -44,6 +44,6 @@ public class RatingComponent {
 	}
 	
 	public List<Rating> getRating(Long tutorPk) {
-		return ratingRepo.findByTutor(tutorPk);
+		return ratingRepo.findByTutorPk(tutorPk);
 	}
 }
