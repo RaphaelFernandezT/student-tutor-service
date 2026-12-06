@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import app.entity.Events;
+import app.entity.EventsDto;
 import app.entity.Organizer;
 import app.entity.Location;
 import app.repositories.EventRepository;
@@ -21,25 +22,23 @@ public class EventComponent {
 	
 	private OrganizerRepository orgRepo;
 	
-	public Events makeEvent(Long locationPk, Long organizerPk, String org, String department,
-			Integer maxStudents, Integer currentStudents, String sessionTitle,
-			String description, String time, String course) {
+	public Events makeEvent(EventsDto dto) {
 		Events event = new Events();
 		
-		Location location = locRepo.findByPk(locationPk);
+		Location location = locRepo.findByPk(dto.getLocation());
 		
-		Organizer organizer = orgRepo.findByPk(organizerPk);
+		Organizer organizer = orgRepo.findByPk(dto.getOrganizer());
 		
 		event.setLocation(location);
 		event.setOrganizer(organizer);
-		event.setOrg(org);
-		event.setDepartment(department);
-		event.setMaxStudents(maxStudents);
-		event.setCurrentStudents(currentStudents);
-		event.setSessionTitle(sessionTitle);
-		event.setDescription(description);
-		event.setTime(LocalDateTime.parse(time));
-		event.setCourse(course);
+		event.setOrg(dto.getOrg());
+		event.setDepartment(dto.getDepartment());
+		event.setMaxStudents(dto.getMaxStudents());
+		event.setCurrentStudents(dto.getCurrentStudents());
+		event.setSessionTitle(dto.getSessionTitle());
+		event.setDescription(dto.getDescription());
+		event.setTime(LocalDateTime.parse(dto.getTime()));
+		event.setCourse(dto.getCourse());
 		repo.save(event);
 		return event;
 		}
