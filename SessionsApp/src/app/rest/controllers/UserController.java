@@ -40,15 +40,16 @@ public class UserController {
 
 	@POST
 	@Path("/makeuser")
-	@Consumes(MediaType.APPLICATION_JSON)
+	@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
 	@Produces(MediaType.APPLICATION_JSON)
-	public User makeUser(@FormParam ("name") String name, @FormParam ("program") String program, @FormParam ("role") String role, String cellNum) {
+	public User makeUser(@FormParam ("name") String name, @FormParam ("program") String program, @FormParam ("role") String role, 
+			@FormParam ("cellNum")String cellNum) {
 		return manager.makeUser(name, program, role, cellNum);
 	}
 
 	@POST
 	@Path("/makeorganizer")
-	@Consumes(MediaType.APPLICATION_JSON)
+	@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
 	@Produces(MediaType.APPLICATION_JSON)
 	public Organizer makeOrganizer(@FormParam ("name") String name, @FormParam ("status") String status) {
 		return manager.makeOrganizer(name, status);
