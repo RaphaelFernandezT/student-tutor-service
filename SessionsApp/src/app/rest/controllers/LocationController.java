@@ -33,8 +33,8 @@ public class LocationController {
 	@POST
 	@Path("/makenew")
 	@Produces(MediaType.APPLICATION_JSON)
-	@Consumes(MediaType.APPLICATION_JSON)
-	public Location makeLocation(@FormParam ("b") String building, @FormParam ("rn") String roomNo) {
+	@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+	public Location makeLocation(@FormParam ("building") String building, @FormParam ("roomNo") String roomNo) {
 		return manager.makeLocation(building, roomNo);
 	}
 }
