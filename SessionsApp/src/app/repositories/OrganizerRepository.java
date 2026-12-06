@@ -10,5 +10,7 @@ import app.entity.Organizer;
 public interface OrganizerRepository extends JpaRepository <Organizer, Long> {
 	
 	public Organizer findByName(String name);
+	
+	public Organizer findByPk(Long pk);
 
 }

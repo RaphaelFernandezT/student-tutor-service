@@ -7,6 +7,8 @@ import app.entity.Events;
 import app.entity.Organizer;
 import app.entity.Location;
 import app.repositories.EventRepository;
+import app.repositories.LocationRepository;
+import app.repositories.OrganizerRepository;
 import java.util.List;
 
 @Component
@@ -15,10 +17,19 @@ public class EventComponent {
 	@Autowired
 	private EventRepository repo;
 	
-	public Events makeEvent(Location location, Organizer organizer, String org, String department,
+	private LocationRepository locRepo;
+	
+	private OrganizerRepository orgRepo;
+	
+	public Events makeEvent(Long locationPk, Long organizerPk, String org, String department,
 			Integer maxStudents, Integer currentStudents, String sessionTitle,
 			String description, String time, String course) {
 		Events event = new Events();
+		
+		Location location = locRepo.findByPk(locationPk);
+		
+		Organizer organizer = orgRepo.findByPk(organizerPk);
+		
 		event.setLocation(location);
 		event.setOrganizer(organizer);
 		event.setOrg(org);

@@ -38,11 +38,11 @@ public class EventController {
 	@Path("/newsession")
 	@Produces(MediaType.APPLICATION_JSON)
 	@Consumes(MediaType.APPLICATION_JSON)
-	public Events makeSession(@FormParam ("lo") Location location, @FormParam ("o") Organizer organizer, @FormParam ("org") String org, 
+	public Events makeSession(@FormParam ("lo") Long locationPk, @FormParam ("o") Long organizerPk, @FormParam ("org") String org, 
 			@FormParam ("dpt") String department, @FormParam ("maxs") Integer maxStudents, @FormParam ("curs") Integer currentStudents, 
 			@FormParam ("st") String sessionTitle, @FormParam ("d") String description,@FormParam ("time") String time, 
 			@FormParam ("c") String course) {
-		return manager.makeEvent(location, organizer, org, department, 
+		return manager.makeEvent(locationPk, organizerPk, org, department, 
 				maxStudents, currentStudents, sessionTitle, description, time, course);
 	}
 	

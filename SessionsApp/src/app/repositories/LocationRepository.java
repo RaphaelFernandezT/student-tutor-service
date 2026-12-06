@@ -9,4 +9,6 @@ import app.entity.Location;
 @Repository
 public interface LocationRepository extends JpaRepository <Location, Long> {
 	
+	public Location findByPk(Long pk);
+	
 }
