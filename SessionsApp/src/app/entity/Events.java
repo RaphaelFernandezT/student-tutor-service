@@ -9,6 +9,7 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.validation.constraints.NotNull;
 
@@ -22,10 +23,12 @@ public class Events {
 	
 	@NotNull(message = "You need to have a location!")
 	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "location_id", referencedColumnName = "pk", nullable = false)
 	private Location location;
 	
 	@NotNull(message = "You need to have an organizer!")
 	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "organizer_id", referencedColumnName = "pk", nullable = false)
 	private Organizer organizer;
 	
 	@Column
@@ -43,6 +46,7 @@ public class Events {
 	@Column
 	private Integer currentStudents;
 	
+	@NotNull
 	@Column
 	private String sessionTitle;
 	
