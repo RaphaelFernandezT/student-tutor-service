@@ -51,7 +51,7 @@ public class BookingComponent {
 	
 	public List<Booking> getBooking(Long bookingPk) {
 		
-		return bookingRepo.findByBooking(bookingPk);
+		return bookingRepo.findByBookingId(bookingPk);
 	}
 }
 
