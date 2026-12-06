@@ -11,4 +11,6 @@ public interface LocationRepository extends JpaRepository <Location, Long> {
 	
 	public Location findByPk(Long pk);
 	
+	public Location findByBuildingNameAndNumber(String buildingName, String roomNumber);
+	
 }
