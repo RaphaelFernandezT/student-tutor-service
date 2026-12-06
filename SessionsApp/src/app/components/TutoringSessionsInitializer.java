@@ -25,11 +25,11 @@ public class TutoringSessionsInitializer {
     @PostConstruct
     public void init() {
         if (sessionRepo.count() == 0) {
-            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndNumber("Kostka Hall", "301"), userRepo.findByName("Jacob Nash"), null,
+            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndRoomNumber("Kostka Hall", "301"), userRepo.findByName("Jacob Nash"), null,
                     "CSCI 50.01", "BSIM practice", LocalDateTime.parse("2026-11-25T17:00:00")));
-            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndNumber("CTC", "107"), userRepo.findByName("Jacob Nash"), null,
+            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndRoomNumber("CTC", "107"), userRepo.findByName("Jacob Nash"), null,
                     "CSCI 50.01", "Finals practice problems", LocalDateTime.parse("2026-11-24T12:30:00")));
-            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndNumber("SOM", "202"), userRepo.findByName("Rosita Lopez"), null,
+            sessionRepo.save(new TutoringSession(null, locRepo.findByBuildingNameAndRoomNumber("SOM", "202"), userRepo.findByName("Rosita Lopez"), null,
                     "MATH 51.4-ST1", "Graphs Practice", LocalDateTime.parse("2026-11-24T11:00:00")));
         }
     }
