@@ -12,6 +12,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long>{
 	
 	List<Booking> findByEventsPk(Long eventPk);
 	
-	List<Booking> findByBooking(Long pk);
+	List<Booking> findByPk(Long pk);
 
 }

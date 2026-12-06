@@ -32,7 +32,7 @@ public class BookingController {
 	public Booking makeBooking(@FormParam("userPk") Long userPk,
 							 @FormParam("sessionPk") Long sessionPk,
 							 @FormParam("sessionTitle") String sessionTitle,
-	                         @FormParam("time") LocalDateTime time) {
+	                         @FormParam("time") String time) {
 		return component.makeBooking(userPk, sessionPk, sessionTitle, time);
 	}
 	
