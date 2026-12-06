@@ -17,7 +17,7 @@ public class Booking {
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	@Column
-	private Long pk;
+	private Long bookingId;
 	
 	@ManyToOne(fetch = FetchType.EAGER)
 	private User user;
@@ -40,17 +40,17 @@ public class Booking {
 	}
 	public Booking(Long pk, User user, Events events, TutoringSession sessions, LocalDateTime time) {
 		super();
-		this.pk = pk;
+		this.bookingId = pk;
 		this.user = user;
 		this.events = events;
 		this.sessions = sessions;
 		this.time = time;
 	}
 	public Long getPk() {
-		return pk;
+		return bookingId;
 	}
 	public void setPk(Long pk) {
-		this.pk = pk;
+		this.bookingId = pk;
 	}
 	public User getUser() {
 		return user;
