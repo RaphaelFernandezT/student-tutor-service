@@ -52,7 +52,7 @@ public class EventController {
 	}
 	
 	@GET
-	@Path("/randomorg")
+	@Path("/all")
 	@Produces(MediaType.APPLICATION_JSON)
 	public List<Events> orgEvent() {
 		return manager.orgEvent();
