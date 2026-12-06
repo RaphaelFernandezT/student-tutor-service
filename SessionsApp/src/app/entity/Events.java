@@ -43,7 +43,6 @@ public class Events {
 	@Column
 	private Integer currentStudents;
 	
-	@NotNull
 	@Column
 	private String sessionTitle;
 	
