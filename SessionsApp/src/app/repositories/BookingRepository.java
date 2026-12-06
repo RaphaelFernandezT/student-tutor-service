@@ -9,11 +9,9 @@ import app.entity.Booking;
 
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long>{
-	
-	List<Booking> findByBooking(Long pk);
-	
+		
 	List<Booking> findByEventsPk(Long eventPk);
 	
-	List<Booking> findByPk(Long pk);
+	List<Booking> findByBookingId(Long pk);
 
 }
